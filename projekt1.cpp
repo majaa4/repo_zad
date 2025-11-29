@@ -20,7 +20,13 @@ int main() {
         cout << "0. Wyjscie" << endl;
 	cout << "1. Silnia" << endl;
         cin >> wyjscie;
-
+	
+	if(wyjscie == 1) {
+		int liczba;
+		cout << "Podaj liczbe: ";
+		cin >> liczba;
+		cout << silnia(liczba) << endl;
+	}
     } while(wyjscie != 0);
     return 0;
 }
