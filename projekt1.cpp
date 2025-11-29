@@ -6,6 +6,14 @@ int silnia(int n){
 	if(n<=1) return 1;
 	return n * silnia(n-1);
 }
+bool czyPierwsza(int n)
+{
+	if(n<2) return false;
+	for(int i=2; i*i <= n; i++) {
+		if (n%i ==0) return false;
+	}
+	return true;
+}
 
 int main() {
     int a, b;
@@ -18,6 +26,7 @@ int main() {
         cout << "MENU" << endl;
         cout << "Podaj numer czynnosci, ktora chcesz wykonac" << endl;
         cout << "0. Wyjscie" << endl;
+
 	cout << "1. Silnia" << endl;
         cin >> wyjscie;
 	
@@ -26,6 +35,18 @@ int main() {
 		cout << "Podaj liczbe: ";
 		cin >> liczba;
 		cout << silnia(liczba) << endl;
+
+	cout << "1. Liczba pierwsza" << endl;
+        cin >> wyjscie;
+
+	if(wyjscie == 1){
+		int liczba;
+		cout << "Podaj liczbe: ";
+		cin >> liczba;
+		if(czyPierwsza(liczba))
+			cout << liczba << " jest pierwsza" << endl;
+		else 
+			cout << liczba << " nie jest pierwsza" << endl;
 	}
     } while(wyjscie != 0);
     return 0;
